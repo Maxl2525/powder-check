@@ -1,30 +1,50 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Powder-Check</title>
 <meta name="description" content="Bleibt der Neuschnee trocken? Powder-Prognose für 24 Skigebiete in Tirol, Salzburg und Bayern.">
 <meta name="theme-color" content="#1d5f9e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#0b1622);--ink:light-dark(#0c1b2a,#e8f1f8);--soft:light-dark(#526372,#9bb0c1);--ice:light-dark(#d7e8f4,#14283b);--line:light-dark(#c3d6e4,#24405a);--card:light-dark(#fff,#102131);--blue:light-dark(#1d5f9e,#7cc0f5);--red:light-dark(#c81e27,#ff7078)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#0b1622);--ink:light-dark(#0c1b2a,#e8f1f8);--soft:light-dark(#526372,#9bb0c1);--ice:light-dark(#dceaf5,#14283b);--line:light-dark(#c3d6e4,#2a4863);--card:light-dark(#fff,#102131);--blue:light-dark(#1d5f9e,#4a94dd);--red:light-dark(#c81e27,#ff7078);
+--k-pow:light-dark(#1d5f9e,#4a94dd);--k-few:light-dark(#a9cbe8,#2f5578);--k-hvy:light-dark(#e08a1e,#c9781a);--k-rain:light-dark(#8f3f86,#b565ab);--on:light-dark(#fff,#07111b)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:28px 16px 56px}h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+main{max-width:860px;margin:auto;padding:max(24px,env(safe-area-inset-top)) 16px 56px}h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
 p{margin:0 0 12px;max-width:66ch}.soft{color:var(--soft);font-size:14px}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}button{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.row{background:var(--card);border-radius:12px;padding:14px 16px;margin:0 0 8px}.hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
-.hd b{font-size:18px}.v{font-weight:800}.v3{color:var(--blue)}.v0{color:var(--soft)}.why{margin:4px 0 6px}
-.facts{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft)}.warn{color:var(--red);font-weight:600}
-.fb{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center;font-size:14px;color:var(--soft)}.fb button{min-height:44px;padding:0 12px;font-size:14px}
-#msg{background:var(--ice);border-radius:12px;padding:12px 16px;margin:12px 0}
+.ctrl{display:flex;gap:8px;margin:0 -16px 4px;padding:4px 16px;overflow-x:auto;scrollbar-width:none}.ctrl::-webkit-scrollbar{display:none}
+.lab{font-size:14px;color:var(--soft);margin:12px 0 0}
+button{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;flex:none}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible,summary:focus-visible,.mk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#msg{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;font-size:14px;color:var(--soft)}
+.map{background:var(--ice);border-radius:14px;margin:12px 0 8px;overflow:hidden}.map svg{display:block;width:100%;height:auto}.mk{cursor:pointer}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--soft);margin:0 0 16px}.key span{display:inline-flex;align-items:center;gap:6px}.key i{width:14px;height:14px;border-radius:4px;flex:none}.key.m i{border-radius:50%}
+.row{background:var(--card);border-radius:14px;padding:16px;margin:0 0 12px;scroll-margin-top:12px}.row.hit{outline:3px solid var(--blue)}
+.hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.hd b{font-size:20px;line-height:1.2}.hd small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.v{font-weight:700;font-size:14px;padding:5px 11px;border-radius:14px;white-space:nowrap;flex:none}.v3{background:var(--k-pow);color:var(--on)}.v2{background:var(--k-few);color:var(--ink)}.v1{border:2px dashed var(--k-pow)}.v0{background:var(--ice);color:var(--soft)}
+.why{margin:8px 0 12px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.nums div{font-size:13px;line-height:1.3;color:var(--soft)}.nums b{display:block;font-size:24px;line-height:1.15;color:var(--ink);font-weight:800}.nums b small{font-size:14px;font-weight:600}
+.strip{display:flex;gap:2px;height:22px}.strip i{display:block;border-radius:3px}.ends{position:relative;height:20px;font-size:13px;color:var(--soft);margin:3px 0 12px}.ends span{position:absolute;white-space:nowrap}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.day{background:var(--ice);border-radius:10px;padding:9px 8px;font-size:13px;line-height:1.45}.day b{display:block;font-size:21px;line-height:1.2;font-weight:800}.day b small{font-size:13px}.day .t{color:var(--soft)}
+.day em{font-style:normal;display:block}.wd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.meas,.lw{font-size:14px;margin:12px 0 0;line-height:1.45}.meas b{font-weight:700}.meas span,.lw span{color:var(--soft)}
+.lv{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:5px;font-weight:800;color:#111;margin-right:6px}.l1{background:#cf6}.l2{background:#ff0}.l3{background:#f90}.l4{background:#e00;color:#fff}.l5{background:#600;color:#fff}
+details{margin-top:10px;border-top:1px solid var(--line)}summary{min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px;cursor:pointer;color:var(--blue)}summary::before{content:"▸";margin-right:8px}details[open] summary::before{content:"▾"}
+.ch svg{display:block;width:100%;height:auto;touch-action:pan-y}.ro{font-size:14px;min-height:42px;margin:4px 0 8px}
+.fb{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fbq{font-size:14px;margin:12px 0 0}
 </style></head><body><main>
 <h1>Powder-Check</h1>
-<p>Rechnet für jede Höhe, ob der Neuschnee trocken bleibt oder ob Regen, Wärme oder ein Deckel ihn vorher ruinieren.</p>
-<div class="ctrl" id="days" role="group" aria-label="Tag"></div>
-<div class="ctrl"><button id="card" aria-pressed="false">Nur Snow Card</button><button id="load">Neu laden</button></div>
-<div id="msg" role="status">Lade Messdaten und Prognose …</div>
+<p>Bleibt der Neuschnee trocken, oder ruinieren ihn Regen und Wärme?</p>
+<div class="lab" id="l1">Skitag, Stand 9 Uhr früh</div><div class="ctrl" id="days" role="group" aria-labelledby="l1"></div>
+<div class="lab" id="l2">Fahrzeit</div><div class="ctrl" id="dist" role="group" aria-labelledby="l2"></div>
+<div class="lab" id="l3">Anzeige</div><div class="ctrl" role="group" aria-labelledby="l3"><button id="card" aria-pressed="false">Nur Snow Card</button><button id="near" aria-pressed="false">Nächste zuerst</button></div>
+<div id="msg"><span role="status" id="st">Lade Messdaten und Prognose …</span><button id="load">Neu laden</button></div>
+<div class="map"><svg id="map" viewBox="0 0 400 268" role="group" aria-label="Karte: trockener Neuschnee am Gipfel in cm"></svg></div>
+<div class="key m"><span>cm trocken am Gipfel</span><span><i style="background:var(--k-pow)"></i>Powder</span><span><i style="background:var(--k-few)"></i>möglich</span><span><i style="border:2px dashed var(--k-pow)"></i>wackelig</span><span><i style="background:var(--card);border:1.5px solid var(--line)"></i>keiner</span></div>
+<div class="key"><span>Höhenbalken:</span><span><i style="background:var(--k-rain)"></i>verregnet</span><span><i style="background:var(--k-hvy)"></i>schwer</span><span><i style="background:var(--k-few)"></i>trocken, unter 15 cm</span><span><i style="background:var(--k-pow)"></i>Powder</span></div>
 <div id="list"></div>
-<p class="soft">Prognose: GeoSphere Austria, Ensemble 1 km, reicht rund 60 Stunden. Rückblick 48 Stunden: GeoSphere INCA-Analyse. Lawinen: Warndienste Tirol, Bayern, Salzburg. „Powder“ heißt: Auch im warmen Szenario mit hoher Schneefallgrenze bleiben mindestens 15 cm trockener Schnee. Die Regeln sind Startwerte und noch nicht an vielen Tagen geprüft. Der Powder-Check sagt nichts über die Lawinensicherheit.</p>
+<p class="soft"><b>Lawinen:</b> Der Powder-Check sagt nichts über die Lawinensicherheit. Lies vor jeder Tour den Lawinenbericht.</p>
+<p class="soft"><b>So rechnet die App:</b> „Powder“ heißt, dass auch im warmen Szenario mindestens 15 cm trockener Schnee bleiben, „möglich“ im mittleren, „wackelig“ nur im kalten. Die Regeln sind Startwerte und noch nicht an vielen Tagen geprüft. Fahrzeiten sind Richtwerte ohne Stau.</p>
+<p class="soft"><b>Quellen:</b> Prognose GeoSphere Austria, Ensemble 1 km, rund 60 Stunden. Rückblick 48 Stunden: GeoSphere INCA-Analyse. Messstationen: Lawinenwarndienst und Hydrographischer Dienst Tirol. Lawinenstufen: Warndienste Tirol, Bayern, Salzburg.</p>
 </main><script>
 const A=[{"n": "Spitzingsee", "r": "Bayern", "lat": 47.657, "lon": 11.897, "t": 15, "lo": 1080, "hi": 1650, "c": "n", "z": 1370, "lat2": 47.649, "lon2": 11.921, "z2": 1657, "reg": "DE-BY-42"}, {"n": "Sudelfeld", "r": "Bayern", "lat": 47.667, "lon": 12.05, "t": 30, "lo": 800, "hi": 1563, "c": "n", "z": 1255, "lat2": 47.651, "lon2": 12.038, "z2": 1620, "reg": "DE-BY-43"}, {"n": "Brauneck", "r": "Bayern", "lat": 47.66, "lon": 11.532, "t": 40, "lo": 700, "hi": 1555, "c": "n", "z": 1296, "lat2": 47.66, "lon2": 11.508, "z2": 1617, "reg": "DE-BY-41"}, {"n": "Christlum", "r": "Tirol", "lat": 47.53, "lon": 11.724, "t": 45, "lo": 930, "hi": 1800, "c": "y", "z": 1406, "lat2": 47.53, "lon2": 11.736, "z2": 1895, "reg": "AT-07-04-02"}, {"n": "Rofan", "r": "Tirol", "lat": 47.44, "lon": 11.746, "t": 50, "lo": 970, "hi": 1840, "c": "y", "z": 1497, "lat2": 47.448, "lon2": 11.758, "z2": 1881, "reg": "AT-07-05"}, {"n": "Ski Juwel", "r": "Tirol", "lat": 47.376, "lon": 11.938, "t": 60, "lo": 670, "hi": 2025, "c": "y", "z": 1511, "lat2": 47.36, "lon2": 11.926, "z2": 1959, "reg": "AT-07-17-01"}, {"n": "SkiWelt Wilder Kaiser", "r": "Tirol", "lat": 47.516, "lon": 12.164, "t": 60, "lo": 620, "hi": 1957, "c": "y", "z": 1439, "lat2": 47.516, "lon2": 12.164, "z2": 1439, "reg": "AT-07-17-02"}, {"n": "Steinplatte", "r": "Tirol", "lat": 47.623, "lon": 12.57, "t": 60, "lo": 750, "hi": 1869, "c": "y", "z": 1436, "lat2": 47.607, "lon2": 12.582, "z2": 1785, "reg": "AT-07-06"}, {"n": "St. Johann", "r": "Tirol", "lat": 47.496, "lon": 12.43, "t": 75, "lo": 670, "hi": 1700, "c": "y", "z": 1162, "lat2": 47.48, "lon2": 12.43, "z2": 1630, "reg": "AT-07-18"}, {"n": "Spieljoch", "r": "Tirol", "lat": 47.345, "lon": 11.814, "t": 80, "lo": 650, "hi": 2050, "c": "y", "z": 1477, "lat2": 47.321, "lon2": 11.766, "z2": 2047, "reg": "AT-07-15"}, {"n": "KitzSki", "r": "Tirol", "lat": 47.416, "lon": 12.378, "t": 90, "lo": 800, "hi": 2000, "c": "y", "z": 1521, "lat2": 47.4, "lon2": 12.366, "z2": 1921, "reg": "AT-07-17-02"}, {"n": "Fieberbrunn", "r": "Tirol", "lat": 47.441, "lon": 12.55, "t": 90, "lo": 800, "hi": 2020, "c": "u", "z": 1537, "lat2": 47.433, "lon2": 12.526, "z2": 1908, "reg": "AT-07-18"}, {"n": "Garmisch-Classic", "r": "Bayern", "lat": 47.454, "lon": 11.072, "t": 90, "lo": 720, "hi": 2050, "c": "n", "z": 1539, "lat2": 47.438, "lon2": 11.048, "z2": 2096, "reg": "DE-BY-30"}, {"n": "Nordkette", "r": "Tirol", "lat": 47.302, "lon": 11.368, "t": 90, "lo": 860, "hi": 2256, "c": "y", "z": 1626, "lat2": 47.31, "lon2": 11.368, "z2": 2234, "reg": "AT-07-04-01"}, {"n": "Hochfügen / Hochzillertal", "r": "Tirol", "lat": 47.273, "lon": 11.84, "t": 95, "lo": 560, "hi": 2500, "c": "y", "z": 1774, "lat2": 47.249, "lon2": 11.804, "z2": 2386, "reg": "AT-07-15"}, {"n": "Zillertal Arena", "r": "Tirol", "lat": 47.217, "lon": 12.05, "t": 105, "lo": 580, "hi": 2500, "c": "y", "z": 1680, "lat2": 47.185, "lon2": 12.086, "z2": 2474, "reg": "AT-07-23-01"}, {"n": "Mayrhofen", "r": "Tirol", "lat": 47.173, "lon": 11.824, "t": 105, "lo": 630, "hi": 2500, "c": "y", "z": 1783, "lat2": 47.205, "lon2": 11.776, "z2": 2413, "reg": "AT-07-23-02"}, {"n": "Axamer Lizum", "r": "Tirol", "lat": 47.19, "lon": 11.288, "t": 105, "lo": 1580, "hi": 2340, "c": "y", "z": 1988, "lat2": 47.174, "lon2": 11.288, "z2": 2343, "reg": "AT-07-14-04"}, {"n": "Zugspitze", "r": "Bayern", "lat": 47.402, "lon": 10.992, "t": 105, "lo": 2000, "hi": 2720, "c": "n", "z": 2321, "lat2": 47.41, "lon2": 10.968, "z2": 2755, "reg": "DE-BY-30"}, {"n": "Leogang", "r": "Salzburg", "lat": 47.416, "lon": 12.724, "t": 110, "lo": 800, "hi": 2096, "c": "n", "z": 1557, "lat2": 47.392, "lon2": 12.712, "z2": 1862, "reg": "AT-05-18"}, {"n": "Saalbach Hinterglemm", "r": "Salzburg", "lat": 47.374, "lon": 12.652, "t": 120, "lo": 1003, "hi": 2096, "c": "n", "z": 1552, "lat2": 47.366, "lon2": 12.64, "z2": 1927, "reg": "AT-05-14"}, {"n": "Hintertux", "r": "Tirol", "lat": 47.092, "lon": 11.692, "t": 120, "lo": 1500, "hi": 3250, "c": "y", "z": 2437, "lat2": 47.084, "lon2": 11.704, "z2": 3129, "reg": "AT-07-23-02"}, {"n": "Stubaier Gletscher", "r": "Tirol", "lat": 46.998, "lon": 11.132, "t": 120, "lo": 1750, "hi": 3210, "c": "y", "z": 2432, "lat2": 46.974, "lon2": 11.144, "z2": 3205, "reg": "AT-07-22"}, {"n": "Kitzsteinhorn", "r": "Salzburg", "lat": 47.216, "lon": 12.702, "t": 135, "lo": 911, "hi": 3029, "c": "n", "z": 2051, "lat2": 47.192, "lon2": 12.75, "z2": 3094, "reg": "AT-05-10"}];
 const API='https://dataset.api.hub.geosphere.at/v1/timeseries/',MIN=15;
@@ -57,33 +77,97 @@ const iso=d=>d.toISOString().slice(0,16);
 const PTS=A.flatMap(a=>[`lat_lon=${a.lat},${a.lon}`,`lat_lon=${a.lat2},${a.lon2}`]).join('&');
 const loadPast=async(from,to)=>{const d=await get(API+`historical/inca-v2-1h-1km?parameters=2t,tp&start=${iso(from)}&end=${iso(to)}&`+PTS);
  return A.map(a=>{const p=near(d.features,a.lat,a.lon),o=near(d.features,a.lat2,a.lon2);return d.timestamps.map((t,i)=>({t:+new Date(t),T:p['2t'].data[i],p:p.tp.data[i],T2:o['2t'].data[i],p2:o.tp.data[i]})).filter(x=>x.T!=null&&x.p!=null&&x.T2!=null&&x.p2!=null)})};
-const loadFc=async()=>{const d=await get(API+'forecast/ensemble-v2-1h-1km?parameters=snowlmt_p10,snowlmt_p50,snowlmt_p90,tp_p10,tp_p50,tp_p90,2t_p10,2t_p50,2t_p90,10fg_p90&'+PTS);
- return A.map(a=>{const p=near(d.features,a.lat,a.lon),o=near(d.features,a.lat2,a.lon2),q=(s,k,i)=>[10,50,90].map(n=>s[k+'_p'+n].data[i]||0);return d.timestamps.map((t,i)=>({t:+new Date(t),lim:q(p,'snowlmt',i),p:q(p,'tp',i),p2:q(o,'tp',i),T:q(p,'2t',i),T2:q(o,'2t',i),g:p['10fg_p90'].data[i]||0,g2:o['10fg_p90'].data[i]||0}))})};
+const loadFc=async()=>{const d=await get(API+'forecast/ensemble-v2-1h-1km?parameters=snowlmt_p10,snowlmt_p50,snowlmt_p90,tp_p10,tp_p50,tp_p90,2t_p10,2t_p50,2t_p90,10fg_p90,tcc_p50&'+PTS);
+ return A.map(a=>{const p=near(d.features,a.lat,a.lon),o=near(d.features,a.lat2,a.lon2),q=(s,k,i)=>[10,50,90].map(n=>s[k+'_p'+n].data[i]||0);return d.timestamps.map((t,i)=>({t:+new Date(t),lim:q(p,'snowlmt',i),p:q(p,'tp',i),p2:q(o,'tp',i),T:q(p,'2t',i),T2:q(o,'2t',i),g:p['10fg_p90'].data[i]||0,g2:o['10fg_p90'].data[i]||0,c:o.tcc_p50.data[i]}))})};
 const LW={};const loadLw=async()=>{const D=[0,1].map(n=>morning(n).toLocaleDateString('sv'));
  await Promise.allSettled(['https://static.avalanche.report/bulletins/latest/AT-07_de_CAAMLv6.json',...D.flatMap(day=>['DE-BY','AT-05'].map(r=>`https://static.avalanche.report/eaws_bulletins/${day}/${day}-${r}.json`))].map(async u=>{const d=await get(u);
   d.bulletins.forEach(b=>{const lv=Math.max(...b.dangerRatings.map(r=>({low:1,moderate:2,considerable:3,high:4,very_high:5}[r.mainValue]||0)));b.regions.forEach(r=>{const end=b.validTime&&b.validTime.endTime,o=LW[r.regionID];if(!o||!o.end||new Date(end)>new Date(o.end))LW[r.regionID]={lv,end}})})}))};
-let P=[],F=[],day=1,only=false;const $=i=>document.getElementById(i);
+
+// ---------- Messstationen (Tirol) ----------
+let ST=[];const loadSt=async()=>{const d=await get('https://static.avalanche.report/weather_stations/stations.geojson').catch(()=>get('https://wiski.tirol.gv.at/lawine/produkte/ogd.geojson')),now=Date.now();
+ const fs=d.features.map(f=>({...f.properties,x:f.geometry.coordinates[0],y:f.geometry.coordinates[1],z:Math.round(f.geometry.coordinates[2]||0),age:(now-new Date(f.properties.date))/36e5})).filter(s=>s.z>1200&&s.age<4);
+ ST=A.map(a=>{const pick=ok=>fs.filter(ok).map(s=>({s,d:Math.hypot((s.x-a.lon2)*75.4,(s.y-a.lat2)*111.2)})).filter(o=>o.d<=12.5).sort((p,q)=>(p.d+Math.abs(p.s.z-a.z2)/150)-(q.d+Math.abs(q.s.z-a.z2)/150))[0];
+  return{snow:pick(s=>s.HS>=0&&!(Math.abs(s.HSD24)>80)),wind:pick(s=>s.WG!=null)}})};
+// ---------- Anzeige ----------
+const SK='powder-check-set',LOG='powder-check-log';const rd=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+let P=[],F=[],day=1,S={card:false,near:false,max:0,...rd(SK,{})};const $=i=>document.getElementById(i);
 const morning=n=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(9,0,0,0);return d};
 const TXT=['Kein Powder','Wackelig','Powder möglich','Powder'];
 const why=r=>{const m=[];
  if(r.lv===3)m.push(`Trockener Schnee ab etwa ${r.z} m, auch im warmen Szenario.`);
  if(r.lv===2)m.push(`Trockener Schnee ab etwa ${r.z} m, im warmen Szenario reicht es nicht.`);
- if(r.lv===1)m.push(`Nur im besten Szenario reicht es, ab etwa ${r.z} m.`);
- if(r.rain)m.push(`Regen bis etwa ${r.rain} m.`);else if(r.rainBad)m.push(`Regen bis ${r.rainBad} m möglich.`);
- if(!r.lv&&r.warm)m.push('Wärme hat den Neuschnee auch oben schwer gemacht.');
+ if(r.lv===1)m.push(`Nur im kalten Szenario reicht es, ab etwa ${r.z} m.`);
  if(!r.lv&&r.lid)m.push('Auch oben ist der Niederschlag zu warm, das gibt schweren Schnee oder einen Deckel.');
- if(!r.lv&&!r.warm&&!r.lid)m.unshift(`Zu wenig Neuschnee, oben nur ${r.top.cm} cm.`);return m.join(' ')};
-const draw=()=>{const end=+morning(day);
- $('days').innerHTML=[1,2].map(n=>`<button data-d="${n}" aria-pressed="${n===day}">${morning(n).toLocaleDateString('de',{weekday:'long',day:'numeric',month:'numeric'})}</button>`).join('');
- const L=A.map((a,i)=>({a,i,r:judge(a,P[i],F[i],end)})).filter(x=>!only||x.a.c==='y').sort((x,y)=>y.r.lv-x.r.lv||y.r.top.cm-x.r.top.cm);
- $('list').innerHTML=L.map(({a,i,r})=>{const l=LW[a.reg];return `<div class="row"><div class="hd"><b>${a.n}</b><span class="v v${r.lv}">${TXT[r.lv]}</span></div><p class="why">${why(r)}</p><div class="facts"><span>Gipfel: ${r.top.cm} cm trocken</span><span>Böen bis ${r.top.gust} km/h</span><span>ca. ${Math.floor(a.t/60)}:${String(a.t%60).padStart(2,'0')} h Fahrt</span><span class="${l&&l.lv>=3?'warn':''}">${l?'Lawinenstufe '+l.lv+(l.end?(new Date(l.end)<new Date()?', abgelaufen am ':', gültig bis ')+new Date(l.end).toLocaleString('de',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'}):''):'Lawinenbericht nicht geladen'}</span></div><div class="fb">Warst du dort? Wie war der Schnee heute?${['Powder','Schwer','Verregnet','Zerfahren'].map(t=>`<button data-i="${i}" data-t="${t}">${t}</button>`).join('')}</div></div>`}).join('')};
-const LOG='powder-check-log';const log=()=>{try{return JSON.parse(localStorage.getItem(LOG))||[]}catch{return[]}};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(!r.lv&&r.warm)m.push('Wärme macht den Neuschnee auch oben schwer.');
+ if(!r.lv&&!r.warm&&!r.lid)m.push(r.top.why==='rain'?'Es regnet bis zum Gipfel.':'Zu wenig trockener Neuschnee.');
+ if(!r.rain&&r.rainBad)m.push(`Im warmen Szenario Regen bis ${r.rainBad} m.`);return m.join(' ')};
+const kind=x=>x.cm>=MIN?'pow':x.why==='rain'?'rain':x.why?'hvy':'few';
+const KT={pow:'Powder',rain:'verregnet',hvy:'schwer',few:'trocken, unter 15 cm'};
+const strip=(a,r)=>{const g=[];r.prof.forEach(x=>{const k=x.z<=r.rain?'rain':kind(x),l=g[g.length-1];if(l&&l.k===k){l.n++;l.b=x.z}else g.push({k,n:1,a:x.z,b:x.z})});
+ const N=r.prof.length;let c=0,lp=0,marks='';g.forEach((s,j)=>{const p=c/N*100;if(j&&p-lp>=17&&p<=80){marks+=`<span style="left:${p}%;transform:translateX(-50%)">${s.a}</span>`;lp=p}c+=s.n});
+ const txt=g.map(s=>`${s.a===s.b?s.a:s.a+' bis '+s.b} m ${KT[s.k]}`).join(', ');
+ return `<div class="strip" role="img" aria-label="${txt}">${g.map(s=>`<i style="flex:${s.n};background:var(--k-${s.k})" title="${s.a}–${s.b} m: ${KT[s.k]}"></i>`).join('')}</div><div class="ends"><span style="left:0">${r.prof[0].z} m</span>${marks}<span style="right:0">${r.top.z} m</span></div>`};
+const hm=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+' h',sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
+const dens=T=>T>.3?0:T<-8?1.3:T<-3?1:.7;
+const tiles=(a,i)=>[0,1,2].map(n=>{const s=new Date();s.setHours(0,0,0,0);s.setDate(s.getDate()+n);const e=new Date(s);e.setDate(e.getDate()+1);
+ const h=series(a,a.hi,P[i],F[i],SC.mid,+e).filter(x=>x.t>=+s&&x.t<+e),f=F[i].filter(x=>x.t>=+s&&x.t<+e);if(h.length<6)return'';
+ const cm=Math.round(h.reduce((q,x)=>q+x.p*dens(x.T),0)),T=h.map(x=>x.T),g=Math.round(Math.max(0,...h.map(x=>x.g))),lim=f.filter(x=>x.p2[1]>=.1).map(x=>x.lim[1]);
+ const dl=f.filter(x=>{const o=new Date(x.t).getHours();return o>=8&&o<17}).map(x=>x.c).filter(x=>x!=null),c=dl.length?dl.reduce((q,x)=>q+x,0)/dl.length:null,last=new Date(h[h.length-1].t).getHours();
+ const sky=cm>=3?'🌨 Schnee':c==null?'':c<30?'☀️ sonnig':c<70?'🌤 teils sonnig':'☁️ bewölkt';
+ return `<div class="day"><span class="t">${n?s.toLocaleDateString('de',{weekday:'short',day:'numeric',month:'numeric'}):'Heute'}${last<21?', bis '+(last+1)+' Uhr':''}</span><b>${cm}<small> cm neu</small></b><em>${sky||'&nbsp;'}</em><em>${sg(Math.round(Math.min(...T)))}° bis ${sg(Math.round(Math.max(...T)))}°</em>${f.length>=3?`<em><i class="wd" style="background:${g<40?'#2b9b48':g<=65?'#e0a800':'#d62a33'}"></i>${g} km/h 💨</em>`:''}<em class="t">${lim.length?'Schnee ab '+Math.round(Math.max(...lim)/50)*50+' m':cm?'schon gefallen':'kein Schneefall'}</em></div>`}).join('');
+const meas=i=>{const m=ST[i];if(!m)return'<p class="meas"><span>Messstationen nicht geladen.</span></p>';if(!m.snow&&!m.wind)return'<p class="meas"><span>Keine offene Messstation in der Nähe.</span></p>';
+ const u=o=>`<span>${o.s.name.replace(/ (Schnee|Wind)station$/,'')}, ${o.s.z} m, ${Math.round(o.d)} km weg, ${new Date(o.s.date).toLocaleTimeString('de',{hour:'2-digit',minute:'2-digit'})} Uhr</span>`,o=[];
+ if(m.snow){const s=m.snow.s;o.push(`<b>Gemessen: ${Math.round(s.HS)} cm Schneehöhe</b>${s.HSD24!=null?` (${sg(Math.round(s.HSD24))} cm in 24 h)`:''}${s.LT!=null?`, ${sg(Math.round(s.LT))}°`:''}<br>${u(m.snow)}`)}
+ if(m.wind){const s=m.wind.s;o.push(`<b>Wind ${Math.round(s.WG)} km/h</b>${s.WG_BOE!=null?`, Böen ${Math.round(s.WG_BOE)} km/h`:''}<br>${u(m.wind)}`)}
+ return `<p class="meas">${o.join('<br>')}</p>`};
+const lawine=a=>{const l=LW[a.reg];if(!l||!l.lv)return'<p class="lw"><span>Lawinenstufe nicht geladen.</span></p>';const old=l.end&&new Date(l.end)<new Date();
+ return `<p class="lw"><i class="lv l${l.lv}" style="font-style:normal">${l.lv}</i>Lawinenstufe ${l.lv} <span>${l.end?(old?'abgelaufen am ':'gültig bis ')+new Date(l.end).toLocaleString('de',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr':''}</span></p>`};
+// Verlauf: Schneefallgrenze (oben) und Niederschlag (unten), getrennte Skalen
+const chart=(a,i)=>{const d=F[i].filter(x=>x.t>=Date.now()-36e5);if(d.length<3)return'';const W=360,L=38,T=14,H=120,B=184,h2=34,t0=d[0].t,t1=d[d.length-1].t,x=t=>L+(t-t0)/(t1-t0)*(W-L-6),mx=Math.max(a.hi,...d.map(q=>q.lim[2]))+100,mn=Math.min(a.lo,...d.map(q=>q.lim[0])),y=m=>T+(mx-m)/(mx-mn)*H;
+ const ln=k=>d.map((q,j)=>(j?'L':'M')+x(q.t).toFixed(1)+' '+y(q.lim[k]).toFixed(1)).join(''),band=ln(2)+d.slice().reverse().map(q=>'L'+x(q.t).toFixed(1)+' '+y(q.lim[0]).toFixed(1)).join('')+'Z',pm=Math.max(1,...d.map(q=>q.p2[1])),bw=Math.max(1.5,(W-L-6)/d.length-2);
+ let g=`<rect x="${L}" y="${y(a.hi)}" width="${W-L-6}" height="${y(a.lo)-y(a.hi)}" fill="var(--ice)"/><path d="${band}" fill="var(--k-rain)" opacity=".22"/><path d="${ln(1)}" fill="none" stroke="var(--k-rain)" stroke-width="2" stroke-linejoin="round"/>`;
+ const tx=(X,Y,s,o='')=>`<text x="${X}" y="${Y}" font-size="11" fill="var(--soft)" ${o}>${s}</text>`;
+ g+=tx(L-4,Math.max(T+8,y(a.hi)+4),a.hi,'text-anchor="end"')+tx(L-4,y(a.lo)+(y(a.lo)>T+H-4?0:4),a.lo,'text-anchor="end"')+tx(L+5,y(a.hi)+13,'Skigebiet')+tx(L,B-h2-4,'Niederschlag, mm pro Stunde');
+ d.forEach(q=>{const v=q.p2[1];if(v>=.05){const hh=Math.max(1.5,v/pm*h2);g+=`<rect x="${x(q.t)-bw/2}" y="${B+6-hh}" width="${bw}" height="${hh}" rx="1.5" fill="var(--k-pow)"/>`}
+  const o=new Date(q.t);if(o.getHours()===0)g+=`<path d="M${x(q.t)} ${T}V${B+6}" stroke="var(--line)" stroke-width="1"/>`;if(o.getHours()===12)g+=tx(x(q.t),B+21,o.toLocaleDateString('de',{weekday:'long'}),'text-anchor="middle"')});
+ g+=`<path d="M${L} ${B+6}H${W-6}" stroke="var(--line)"/><path class="cur" d="" stroke="var(--ink)" stroke-width="1"/>`;
+ return `<p class="soft" style="margin:4px 0">Schneefallgrenze: Linie wahrscheinlich, Fläche mögliche Spanne. Liegt sie im Skigebiet, regnet es darunter.</p><div class="ch" data-i="${i}" data-g="${[t0,t1,L,W,T,B+6].join()}"><svg viewBox="0 0 ${W} ${B+26}" role="img" aria-label="Verlauf von Schneefallgrenze und Niederschlag">${g}</svg></div><p class="ro">Tippe in die Grafik für die Werte zur Uhrzeit.</p>`};
+const more=(a,i)=>chart(a,i)+`<p class="fbq">Warst du heute dort? Wie war der Schnee?</p><div class="fb">${['Powder','Schwer','Verregnet','Zerfahren'].map(t=>`<button data-i="${i}" data-t="${t}">${t}</button>`).join('')}</div>`;
+// Karte
+const K=(()=>{const x=l=>16+(l-10.93)/(12.80-10.93)*368,y=l=>18+(47.70-l)/(47.70-46.95)*232,p=A.map(a=>({x:x(a.lon2),y:y(a.lat2)})),R=25;
+ for(let k=0;k<200;k++)for(let i=0;i<p.length;i++)for(let j=0;j<i;j++){const dx=p[i].x-p[j].x,dy=p[i].y-p[j].y,d=Math.hypot(dx,dy)||.1;if(d<R){const m=(R-d)/2/d;p[i].x+=dx*m;p[i].y+=dy*m;p[j].x-=dx*m;p[j].y-=dy*m}}
+ p.forEach(q=>{q.x=Math.min(386,Math.max(14,q.x));q.y=Math.min(254,Math.max(14,q.y))});return{x,y,p}})();
+const short=n=>n.replace(' / Hochzillertal','').replace(' Wilder Kaiser','').replace(' Hinterglemm','').replace('er Gletscher','');
+const drawMap=(V,vis)=>{const t=(n,lo,la,o='start')=>`<text x="${K.x(lo)}" y="${K.y(la)}" font-size="11" fill="var(--soft)" text-anchor="${o}">${n}</text>`;
+ let g=t('Innsbruck',11.31,47.27,'end')+t('Kufstein',12.17,47.60)+t('Garmisch',10.94,47.52);
+ A.forEach((a,i)=>{const r=V[i],q=K.p[i],on=vis.has(i);if(!on){g+=`<circle cx="${q.x}" cy="${q.y}" r="4" fill="var(--line)"/>`;return}
+  const f=['var(--card)','var(--card)','var(--k-few)','var(--k-pow)'][r.lv],s=r.lv===1?'stroke="var(--k-pow)" stroke-width="2" stroke-dasharray="3 2.5"':`stroke="${r.lv?'var(--ice)':'var(--line)'}" stroke-width="1.5"`;
+  g+=`<g class="mk" tabindex="0" role="button" data-go="${i}" aria-label="${a.n}: ${TXT[r.lv]}, ${r.top.cm} cm"><circle cx="${q.x}" cy="${q.y}" r="14" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="11.5" fill="${f}" ${s}/><text x="${q.x}" y="${q.y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${r.lv===3?'var(--on)':'var(--ink)'}">${r.top.cm}</text></g>`});
+ A.forEach((a,i)=>{if(vis.has(i)&&V[i].lv>=1){const q=K.p[i],e=q.x>330;g+=`<text x="${e?Math.min(q.x+12,394):q.x}" y="${q.y+23}" font-size="11.5" font-weight="700" fill="var(--ink)" stroke="var(--ice)" stroke-width="3" paint-order="stroke" pointer-events="none" text-anchor="${e?'end':'middle'}">${short(a.n)}</text>`}});
+ $('map').innerHTML=g};
+const controls=()=>{$('days').innerHTML=[1,2].map(n=>`<button data-d="${n}" aria-pressed="${n===day}">${morning(n).toLocaleDateString('de',{weekday:'long',day:'numeric',month:'numeric'})}</button>`).join('');
+ $('dist').innerHTML=[[0,'Alle'],[60,'bis 1 h'],[90,'bis 1½ h'],[120,'bis 2 h']].map(([v,t])=>`<button data-m="${v}" aria-pressed="${v===S.max}">${t}</button>`).join('');
+ $('card').setAttribute('aria-pressed',S.card);$('near').setAttribute('aria-pressed',S.near)};
+const draw=()=>{controls();if(!F.length)return;const end=+morning(day),V=A.map((a,i)=>judge(a,P[i],F[i],end)),open=new Set([...document.querySelectorAll('details[open]')].map(d=>+d.dataset.i));
+ const L=A.map((a,i)=>({a,i,r:V[i]})).filter(x=>(!S.card||x.a.c==='y')&&(!S.max||x.a.t<=S.max)).sort((x,y)=>S.near?x.a.t-y.a.t:y.r.lv-x.r.lv||y.r.top.cm-x.r.top.cm);
+ drawMap(V,new Set(L.map(x=>x.i)));
+ $('list').innerHTML=L.map(({a,i,r})=>`<article class="row" id="a${i}"><div class="hd"><b>${a.n}<small>${a.r}, ca. ${hm(a.t)} Fahrt, ${a.c==='y'?'Snow Card gilt':a.c==='u'?'Snow Card unklar':'keine Snow Card'}</small></b><span class="v v${r.lv}">${TXT[r.lv]}</span></div><p class="why">${why(r)}</p>
+ <div class="nums"><div><b>${r.top.cm}<small> cm</small></b>trocken am Gipfel</div><div><b>${r.rain||'–'}<small>${r.rain?' m':''}</small></b>${r.rain?'Regen bis hier hinauf':'kein Regen erwartet'}</div><div><b>${r.top.gust}<small> km/h</small></b>stärkste Böen bis dahin</div></div>
+ ${strip(a,r)}<div class="days">${tiles(a,i)}</div>${meas(i)}${lawine(a)}<details data-i="${i}"${open.has(i)?' open':''}><summary>Verlauf und Rückmeldung</summary><div>${open.has(i)?more(a,i):''}</div></details></article>`).join('')||'<p>Kein Gebiet passt zu diesem Filter.</p>'};
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch{}};
+const go=i=>{const e=$('a'+i);if(!e)return;document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));e.classList.add('hit');e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'&&d.open){const i=+d.dataset.i,b=d.lastElementChild;if(!b.innerHTML)b.innerHTML=more(A[i],i)}},true);
+document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('.mk');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+m.dataset.go)}});
+const cursor=e=>{const c=e.target.closest&&e.target.closest('.ch');if(!c)return;const[t0,t1,l,w,t,b]=c.dataset.g.split(',').map(Number),r=c.getBoundingClientRect(),X=(e.clientX-r.left)/r.width*w,T=t0+(X-l)/(w-l-6)*(t1-t0),i=+c.dataset.i,q=F[i].filter(x=>x.t>=t0).reduce((m,x)=>Math.abs(x.t-T)<Math.abs(m.t-T)?x:m),px=l+(q.t-t0)/(t1-t0)*(w-l-6);
+ c.querySelector('.cur').setAttribute('d',`M${px} ${t}V${b}`);const f=v=>Math.round(v/10)*10;c.nextElementSibling.innerHTML=`<b>${new Date(q.t).toLocaleString('de',{weekday:'short',hour:'2-digit',minute:'2-digit'})} Uhr:</b> Schneefallgrenze ${f(q.lim[1])} m (${f(q.lim[0])} bis ${f(q.lim[2])} m), ${q.p2[1].toFixed(1).replace('.',',')} mm Niederschlag`};
+document.addEventListener('pointermove',cursor);document.addEventListener('pointerdown',cursor);
+document.addEventListener('click',e=>{const m=e.target.closest('.mk');if(m)return go(+m.dataset.go);const b=e.target.closest('button');if(!b)return;
  if(b.dataset.d){day=+b.dataset.d;draw()}
- if(b.id==='card'){only=!only;b.setAttribute('aria-pressed',only);if(F.length)draw()}
+ if(b.dataset.m){S.max=+b.dataset.m;save();draw()}
+ if(b.id==='card'||b.id==='near'){S[b.id]=!S[b.id];save();draw()}
  if(b.id==='load')start();
- if(b.dataset.t){const i=+b.dataset.i,L=log();L.push({at:new Date().toISOString(),n:A[i].n,real:b.dataset.t,calc:judge(A[i],P[i],[],Date.now())});try{localStorage.setItem(LOG,JSON.stringify(L));b.textContent='Gespeichert'}catch{b.textContent='Speichern geht hier nicht'}}
+ if(b.dataset.t){const i=+b.dataset.i,L=rd(LOG,[]);L.push({at:new Date().toISOString(),n:A[i].n,real:b.dataset.t,calc:judge(A[i],P[i],[],Date.now())});try{localStorage.setItem(LOG,JSON.stringify(L));b.textContent='Gespeichert'}catch{b.textContent='Speichern geht hier nicht'}}
 });
-const start=async()=>{$('msg').hidden=false;$('msg').textContent='Lade Messdaten und Prognose …';try{const n=new Date();[P,F]=await Promise.all([loadPast(new Date(n-48*36e5),n),loadFc(),loadLw()]);draw();$('msg').textContent='Stand '+new Date().toLocaleString('de',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr'}catch(e){$('msg').textContent='Daten konnten nicht geladen werden: '+e.message}};
-start();
+const start=async()=>{$('st').textContent='Lade Messdaten und Prognose …';try{const n=new Date();[P,F]=await Promise.all([loadPast(new Date(n-48*36e5),n),loadFc(),loadLw(),loadSt().catch(()=>{ST=[]})]);draw();$('st').textContent='Stand '+new Date().toLocaleString('de',{weekday:'short',hour:'2-digit',minute:'2-digit'})+' Uhr'}catch(e){$('st').textContent='Daten konnten nicht geladen werden: '+e.message}};
+controls();start();
 </script></body></html>
